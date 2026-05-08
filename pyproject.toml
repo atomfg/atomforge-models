@@ -1,0 +1,45 @@
+[project]
+name = "atomforge-models"
+version = "0.1.0"
+description = "Convenience install package for AtomForge model plugins"
+readme = "README.md"
+authors = [
+    { name = "Mads-Peter", email = "machri@phys.au.dk" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+matbench = [
+    "atomforge-chgnet",
+    "atomforge-fairchem",
+    "atomforge-m3gnet",
+    "atomforge-mace",
+    "atomforge-orb",
+    "atomforge-sevennet",
+]
+all = [
+    "atomforge-chgnet",
+    "atomforge-fairchem",
+    "atomforge-m3gnet",
+    "atomforge-mace",
+    "atomforge-orb",
+    "atomforge-sevennet",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+atomforge-chgnet = { path="../atomforge-chgnet", editable=true }
+atomforge-fairchem = { path="../atomforge-fairchem", editable=true }
+atomforge-m3gnet = { path="../atomforge-m3gnet", editable=true }
+atomforge-mace = { path="../atomforge-mace", editable=true }
+atomforge-orb = { path="../atomforge-orb", editable=true }
+atomforge-sevennet = { path="../atomforge-sevennet", editable=true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

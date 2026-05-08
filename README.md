@@ -1,0 +1,102 @@
+# atomforge-models
+
+Install groups of AtomForge model plugins with one package.
+
+```bash
+pip install "atomforge-models[matbench]"
+```
+
+The `matbench` extra installs AtomForge plugins for model families that appear
+on, or are closely related to, the
+[Matbench Discovery](https://matbench-discovery.materialsproject.org/)
+leaderboard. The package itself does not define model entry points; it only
+depends on the plugin packages that do.
+
+## Available Extras
+
+| Extra | What it installs |
+| --- | --- |
+| `matbench` | Matbench Discovery-relevant AtomForge model plugins |
+| `all` | Alias for `matbench` until additional plugin bundles are added |
+
+`matbench` is a Python package extra. That is why the install command uses the
+standard `package[extra]` syntax. `uv` dependency groups are useful for local
+development, but they are not installable as `package[group]` by downstream
+users.
+
+## Matbench Discovery Support
+
+This table tracks the model submission files currently listed in the
+[Matbench Discovery `models/` directory](https://github.com/janosh/matbench-discovery/tree/main/models).
+Rows marked "partial" mean AtomForge has a plugin for the model family, but the
+exact Matbench submission variant has not yet been pinned or contract-tested as
+a named AtomForge spec.
+
+| Matbench Discovery model | AtomForge plugin status | AtomForge package |
+| --- | --- | --- |
+| `alchembert` | No | |
+| `alignn` | No | |
+| `alignn-ff` | No | |
+| `allegro-MP-L-0.1` | No | |
+| `allegro-OAM-L-0.1` | No | |
+| `alphanet-mptrj` | No | |
+| `alphanet-v1-oam` | No | |
+| `bowsr` | No | |
+| `cgcnn` | No | |
+| `cgcnn+p` | No | |
+| `chgnet-0.3.0` | Yes | `atomforge-chgnet` |
+| `dpa-3.1-3m-ft` | No | |
+| `dpa-3.1-mptrj` | No | |
+| `dpa3-v1-mptrj` | No | |
+| `dpa3-v1-openlam` | No | |
+| `dpa3-v2-mptrj` | No | |
+| `dpa3-v2-openlam` | No | |
+| `eSEN-30m-mp` | Yes | `atomforge-fairchem` |
+| `eSEN-30m-oam` | Yes | `atomforge-fairchem` |
+| `eqV2-m-omat-salex-mp` | Yes | `atomforge-fairchem` |
+| `eqV2-s-dens-mp` | Yes | `atomforge-fairchem` |
+| `eqnorm-mptrj` | No | |
+| `equflash-29M-oam` | No | |
+| `equiformer_v3_mp` | No | |
+| `equiformer_v3_oam` | No | |
+| `esnet` | No | |
+| `gnome` | No | |
+| `grace-1l-oam` | No | |
+| `grace-2l-mptrj` | No | |
+| `grace-2l-oam` | No | |
+| `grace-2l-oam-l` | No | |
+| `hienet` | No | |
+| `m3gnet` | Yes | `atomforge-m3gnet` |
+| `mace-mp-0` | Partial | `atomforge-mace` |
+| `mace-mpa-0` | Partial | `atomforge-mace` |
+| `matris-10m-mp` | No | |
+| `matris-10m-oam` | No | |
+| `matris-v050-mptrj` | No | |
+| `mattersim-v1-5M` | No | |
+| `megnet` | No | |
+| `nequip-MP-L-0.1` | No | |
+| `nequip-OAM-L-0.1` | No | |
+| `nequip-OAM-XL-0.1` | No | |
+| `nequix-mp-1` | No | |
+| `nequix-mp-1-pft` | No | |
+| `orb-v2` | Yes | `atomforge-orb` |
+| `orb-v2-mptrj` | Yes | `atomforge-orb` |
+| `orb-v3` | Yes | `atomforge-orb` |
+| `pet-oam-xl-1.0.0` | No | |
+| `sevennet-0` | Yes | `atomforge-sevennet` |
+| `sevennet-l3i5` | Yes | `atomforge-sevennet` |
+| `sevennet-mf-ompa` | Yes | `atomforge-sevennet` |
+| `sevennet-omni-i12` | Partial | `atomforge-sevennet` |
+| `tace-oam-l` | No | |
+| `tace-v1-oam-m` | No | |
+| `voronoi-rf` | No | |
+| `wrenformer` | No | |
+
+`atomforge-fairchem` includes separate AtomForge model kinds for current
+FairChem UMA models and legacy FairChem eSEN/eqV2 Matbench submissions. Those
+generations use isolated FairChem environments because their FairChem APIs and
+dependency lines are incompatible.
+
+The Matbench Discovery leaderboard changes over time. If a new model appears,
+add a row here and include the matching AtomForge plugin package once support is
+available.
