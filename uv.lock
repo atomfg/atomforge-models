@@ -24,6 +24,7 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "ase", specifier = ">=3.29.0" },
     { name = "atomforge-runtime", editable = "../../atomforge/packages/atomforge-runtime" },
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
@@ -46,7 +47,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
@@ -84,7 +85,7 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
@@ -101,7 +102,7 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], marker = "python_full_version >= '3.11'", editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], marker = "python_full_version >= '3.11'", editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
@@ -118,7 +119,7 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
@@ -135,6 +136,7 @@ all = [
     { name = "atomforge-mace" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
+    { name = "atomforge-tace" },
 ]
 matbench = [
     { name = "atomforge-chgnet" },
@@ -143,6 +145,7 @@ matbench = [
     { name = "atomforge-mace" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
+    { name = "atomforge-tace" },
 ]
 
 [package.dev-dependencies]
@@ -164,6 +167,8 @@ requires-dist = [
     { name = "atomforge-orb", marker = "extra == 'matbench'", editable = "../atomforge-orb" },
     { name = "atomforge-sevennet", marker = "extra == 'all'", editable = "../atomforge-sevennet" },
     { name = "atomforge-sevennet", marker = "extra == 'matbench'", editable = "../atomforge-sevennet" },
+    { name = "atomforge-tace", marker = "extra == 'all'", editable = "../atomforge-tace" },
+    { name = "atomforge-tace", marker = "extra == 'matbench'", editable = "../atomforge-tace" },
 ]
 provides-extras = ["matbench", "all"]
 
@@ -183,7 +188,7 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
@@ -200,7 +205,24 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "atomforge-testing", extras = ["runtime"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
+name = "atomforge-tace"
+version = "0.1.0"
+source = { editable = "../atomforge-tace" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
