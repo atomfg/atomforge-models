@@ -12,6 +12,7 @@ MATBENCH_PLUGINS = {
     "atomforge-mace",
     "atomforge-orb",
     "atomforge-sevennet",
+    "atomforge-tace",
 }
 
 

@@ -87,7 +87,7 @@ a named AtomForge spec.
 | `sevennet-l3i5` | Yes | `atomforge-sevennet` |
 | `sevennet-mf-ompa` | Yes | `atomforge-sevennet` |
 | `sevennet-omni-i12` | Partial | `atomforge-sevennet` |
-| `tace-oam-l` | No | |
+| `tace-oam-l` | Yes | `atomforge-tace` |
 | `tace-v1-oam-m` | No | |
 | `voronoi-rf` | No | |
 | `wrenformer` | No | |

@@ -17,6 +17,7 @@ matbench = [
     "atomforge-mace",
     "atomforge-orb",
     "atomforge-sevennet",
+    "atomforge-tace",
 ]
 all = [
     "atomforge-chgnet",
@@ -25,6 +26,7 @@ all = [
     "atomforge-mace",
     "atomforge-orb",
     "atomforge-sevennet",
+    "atomforge-tace",
 ]
 
 [build-system]
@@ -38,6 +40,7 @@ atomforge-m3gnet = { path="../atomforge-m3gnet", editable=true }
 atomforge-mace = { path="../atomforge-mace", editable=true }
 atomforge-orb = { path="../atomforge-orb", editable=true }
 atomforge-sevennet = { path="../atomforge-sevennet", editable=true }
+atomforge-tace = { path="../atomforge-tace", editable=true }
 
 [dependency-groups]
 dev = [
