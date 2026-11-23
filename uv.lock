@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -90,6 +90,23 @@ dev = [
 ]
 
 [[package]]
+name = "atomforge-grace"
+version = "0.1.0"
+source = { editable = "../atomforge-grace" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
 name = "atomforge-m3gnet"
 version = "0.1.0"
 source = { editable = "../atomforge-m3gnet" }
@@ -132,6 +149,7 @@ source = { editable = "." }
 all = [
     { name = "atomforge-chgnet" },
     { name = "atomforge-fairchem" },
+    { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
     { name = "atomforge-orb" },
@@ -141,6 +159,7 @@ all = [
 matbench = [
     { name = "atomforge-chgnet" },
     { name = "atomforge-fairchem" },
+    { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
     { name = "atomforge-orb" },
@@ -159,6 +178,8 @@ requires-dist = [
     { name = "atomforge-chgnet", marker = "extra == 'matbench'", editable = "../atomforge-chgnet" },
     { name = "atomforge-fairchem", marker = "extra == 'all'", editable = "../atomforge-fairchem" },
     { name = "atomforge-fairchem", marker = "extra == 'matbench'", editable = "../atomforge-fairchem" },
+    { name = "atomforge-grace", marker = "extra == 'all'", editable = "../atomforge-grace" },
+    { name = "atomforge-grace", marker = "extra == 'matbench'", editable = "../atomforge-grace" },
     { name = "atomforge-m3gnet", marker = "extra == 'all'", editable = "../atomforge-m3gnet" },
     { name = "atomforge-m3gnet", marker = "extra == 'matbench'", editable = "../atomforge-m3gnet" },
     { name = "atomforge-mace", marker = "extra == 'all'", editable = "../atomforge-mace" },

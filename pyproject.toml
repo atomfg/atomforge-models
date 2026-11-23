@@ -13,6 +13,7 @@ dependencies = []
 matbench = [
     "atomforge-chgnet",
     "atomforge-fairchem",
+    "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
     "atomforge-orb",
@@ -22,6 +23,7 @@ matbench = [
 all = [
     "atomforge-chgnet",
     "atomforge-fairchem",
+    "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
     "atomforge-orb",
@@ -40,6 +42,7 @@ atomforge-m3gnet = { path="../atomforge-m3gnet", editable=true }
 atomforge-mace = { path="../atomforge-mace", editable=true }
 atomforge-orb = { path="../atomforge-orb", editable=true }
 atomforge-sevennet = { path="../atomforge-sevennet", editable=true }
+atomforge-grace = { path="../atomforge-grace", editable=true }
 atomforge-tace = { path="../atomforge-tace", editable=true }
 
 [dependency-groups]

@@ -8,6 +8,7 @@ README = Path(__file__).resolve().parents[1] / "README.md"
 MATBENCH_PLUGINS = {
     "atomforge-chgnet",
     "atomforge-fairchem",
+    "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
     "atomforge-orb",
