@@ -97,8 +97,7 @@ FairChem UMA models and legacy FairChem eSEN/eqV2 Matbench submissions. Those
 generations use isolated FairChem environments because their FairChem APIs and
 dependency lines are incompatible.
 
-`atomforge-grace` covers the current GRACE foundation models (kinds `grace`
-and `grace-3l`). tensorpotential treats `GRACE-2L-OAM-L` as an alias of
+`atomforge-grace` covers the current GRACE foundation models (kind `grace`). tensorpotential treats `GRACE-2L-OAM-L` as an alias of
 `GRACE-2L-OMAT-large-ft-AM`, hence "partial" for `grace-2l-oam-l`. The older
 `grace-1l-oam` and `grace-2l-oam` models are not included: tensorpotential
 publishes them in fp64 only and marks them for retirement. tensorpotential
