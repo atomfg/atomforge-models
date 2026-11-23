@@ -64,7 +64,7 @@ a named AtomForge spec.
 | `grace-1l-oam` | No | |
 | `grace-2l-mptrj` | No | |
 | `grace-2l-oam` | No | |
-| `grace-2l-oam-l` | No | |
+| `grace-2l-oam-l` | Partial | `atomforge-grace` |
 | `hienet` | No | |
 | `m3gnet` | Yes | `atomforge-m3gnet` |
 | `mace-mp-0` | Partial | `atomforge-mace` |
@@ -96,6 +96,13 @@ a named AtomForge spec.
 FairChem UMA models and legacy FairChem eSEN/eqV2 Matbench submissions. Those
 generations use isolated FairChem environments because their FairChem APIs and
 dependency lines are incompatible.
+
+`atomforge-grace` covers the current GRACE foundation models (kinds `grace`
+and `grace-3l`). tensorpotential treats `GRACE-2L-OAM-L` as an alias of
+`GRACE-2L-OMAT-large-ft-AM`, hence "partial" for `grace-2l-oam-l`. The older
+`grace-1l-oam` and `grace-2l-oam` models are not included: tensorpotential
+publishes them in fp64 only and marks them for retirement. tensorpotential
+0.6.2.1 has no `grace-2l-mptrj` model.
 
 The Matbench Discovery leaderboard changes over time. If a new model appears,
 add a row here and include the matching AtomForge plugin package once support is
