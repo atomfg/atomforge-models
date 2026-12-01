@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 matbench = [
     "atomforge-chgnet",
+    "atomforge-dpa",
     "atomforge-fairchem",
     "atomforge-grace",
     "atomforge-m3gnet",
@@ -22,6 +23,7 @@ matbench = [
 ]
 all = [
     "atomforge-chgnet",
+    "atomforge-dpa",
     "atomforge-fairchem",
     "atomforge-grace",
     "atomforge-m3gnet",
@@ -37,6 +39,7 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 atomforge-chgnet = { path="../atomforge-chgnet", editable=true }
+atomforge-dpa = { path="../atomforge-dpa", editable=true }
 atomforge-fairchem = { path="../atomforge-fairchem", editable=true }
 atomforge-m3gnet = { path="../atomforge-m3gnet", editable=true }
 atomforge-mace = { path="../atomforge-mace", editable=true }
