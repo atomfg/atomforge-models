@@ -73,6 +73,23 @@ dev = [
 ]
 
 [[package]]
+name = "atomforge-dpa"
+version = "0.1.0"
+source = { editable = "../atomforge-dpa" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
 name = "atomforge-fairchem"
 version = "0.1.0"
 source = { editable = "../atomforge-fairchem" }
@@ -148,6 +165,7 @@ source = { editable = "." }
 [package.optional-dependencies]
 all = [
     { name = "atomforge-chgnet" },
+    { name = "atomforge-dpa" },
     { name = "atomforge-fairchem" },
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
@@ -158,6 +176,7 @@ all = [
 ]
 matbench = [
     { name = "atomforge-chgnet" },
+    { name = "atomforge-dpa" },
     { name = "atomforge-fairchem" },
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
@@ -176,6 +195,8 @@ dev = [
 requires-dist = [
     { name = "atomforge-chgnet", marker = "extra == 'all'", editable = "../atomforge-chgnet" },
     { name = "atomforge-chgnet", marker = "extra == 'matbench'", editable = "../atomforge-chgnet" },
+    { name = "atomforge-dpa", marker = "extra == 'all'", editable = "../atomforge-dpa" },
+    { name = "atomforge-dpa", marker = "extra == 'matbench'", editable = "../atomforge-dpa" },
     { name = "atomforge-fairchem", marker = "extra == 'all'", editable = "../atomforge-fairchem" },
     { name = "atomforge-fairchem", marker = "extra == 'matbench'", editable = "../atomforge-fairchem" },
     { name = "atomforge-grace", marker = "extra == 'all'", editable = "../atomforge-grace" },

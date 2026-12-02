@@ -27,7 +27,7 @@ users.
 ## Matbench Discovery Support
 
 This table tracks the model submission files currently listed in the
-[Matbench Discovery `models/` directory](https://github.com/janosh/matbench-discovery/tree/main/models).
+[Matbench Discovery `models/` directory](https://github.com/janosh/matbench-discovery/tree/main/matbench_discovery/models).
 Rows marked "partial" mean AtomForge has a plugin for the model family, but the
 exact Matbench submission variant has not yet been pinned or contract-tested as
 a named AtomForge spec.
@@ -45,12 +45,18 @@ a named AtomForge spec.
 | `cgcnn` | No | |
 | `cgcnn+p` | No | |
 | `chgnet-0.3.0` | Yes | `atomforge-chgnet` |
-| `dpa-3.1-3m-ft` | No | |
-| `dpa-3.1-mptrj` | No | |
-| `dpa3-v1-mptrj` | No | |
-| `dpa3-v1-openlam` | No | |
-| `dpa3-v2-mptrj` | No | |
-| `dpa3-v2-openlam` | No | |
+| `dpa-3.1-3m-ft` | Partial | `atomforge-dpa` |
+| `dpa-3.1-mptrj` | Partial | `atomforge-dpa` |
+| `dpa-4.0-pro-mptrj` | Partial | `atomforge-dpa` |
+| `dpa-4.0.1-pro-mptrj` | Partial | `atomforge-dpa` |
+| `dpa-4.1-air-oam` | Partial | `atomforge-dpa` |
+| `dpa-4.1-max-oam` | Partial | `atomforge-dpa` |
+| `dpa-4.1-max-oam-pft` | Partial | `atomforge-dpa` |
+| `dpa-4.1c-air-oam` | Partial | `atomforge-dpa` |
+| `dpa3-v1-mptrj` | Partial | `atomforge-dpa` |
+| `dpa3-v1-openlam` | Partial | `atomforge-dpa` |
+| `dpa3-v2-mptrj` | Partial | `atomforge-dpa` |
+| `dpa3-v2-openlam` | Partial | `atomforge-dpa` |
 | `eSEN-30m-mp` | Yes | `atomforge-fairchem` |
 | `eSEN-30m-oam` | Yes | `atomforge-fairchem` |
 | `eqV2-m-omat-salex-mp` | Yes | `atomforge-fairchem` |
@@ -102,6 +108,12 @@ dependency lines are incompatible.
 `grace-1l-oam` and `grace-2l-oam` models are not included: tensorpotential
 publishes them in fp64 only and marks them for retirement. tensorpotential
 0.6.2.1 has no `grace-2l-mptrj` model.
+
+`atomforge-dpa` covers the pretrained checkpoints in DeePMD-kit's own registry
+(DPA-3.1, DPA-3.2, DPA-3.3, DPA3-Omol and DPA4-OMat24, kind `dpa`), hence
+"partial" for every DPA submission: each of them uses its own checkpoint,
+published on figshare or Bohrium rather than in the registry, and the DPA-4.1
+submissions need a development version of DeePMD-kit.
 
 The Matbench Discovery leaderboard changes over time. If a new model appears,
 add a row here and include the matching AtomForge plugin package once support is
