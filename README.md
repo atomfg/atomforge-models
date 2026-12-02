@@ -37,8 +37,8 @@ a named AtomForge spec.
 | `alchembert` | No | |
 | `alignn` | No | |
 | `alignn-ff` | No | |
-| `allegro-MP-L-0.1` | No | |
-| `allegro-OAM-L-0.1` | No | |
+| `allegro-MP-L-0.1` | Yes | `atomforge-nequip` |
+| `allegro-OAM-L-0.1` | Yes | `atomforge-nequip` |
 | `alphanet-mptrj` | No | |
 | `alphanet-v1-oam` | No | |
 | `bowsr` | No | |
@@ -80,9 +80,9 @@ a named AtomForge spec.
 | `matris-v050-mptrj` | No | |
 | `mattersim-v1-5M` | No | |
 | `megnet` | No | |
-| `nequip-MP-L-0.1` | No | |
-| `nequip-OAM-L-0.1` | No | |
-| `nequip-OAM-XL-0.1` | No | |
+| `nequip-MP-L-0.1` | Yes | `atomforge-nequip` |
+| `nequip-OAM-L-0.1` | Yes | `atomforge-nequip` |
+| `nequip-OAM-XL-0.1` | Yes | `atomforge-nequip` |
 | `nequix-mp-1` | No | |
 | `nequix-mp-1-pft` | No | |
 | `orb-v2` | Yes | `atomforge-orb` |

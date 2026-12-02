@@ -12,6 +12,7 @@ MATBENCH_PLUGINS = {
     "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
+    "atomforge-nequip",
     "atomforge-orb",
     "atomforge-sevennet",
     "atomforge-tace",

@@ -170,6 +170,7 @@ all = [
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
+    { name = "atomforge-nequip" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
     { name = "atomforge-tace" },
@@ -181,6 +182,7 @@ matbench = [
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
+    { name = "atomforge-nequip" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
     { name = "atomforge-tace" },
@@ -205,6 +207,8 @@ requires-dist = [
     { name = "atomforge-m3gnet", marker = "extra == 'matbench'", editable = "../atomforge-m3gnet" },
     { name = "atomforge-mace", marker = "extra == 'all'", editable = "../atomforge-mace" },
     { name = "atomforge-mace", marker = "extra == 'matbench'", editable = "../atomforge-mace" },
+    { name = "atomforge-nequip", marker = "extra == 'all'", editable = "../atomforge-nequip" },
+    { name = "atomforge-nequip", marker = "extra == 'matbench'", editable = "../atomforge-nequip" },
     { name = "atomforge-orb", marker = "extra == 'all'", editable = "../atomforge-orb" },
     { name = "atomforge-orb", marker = "extra == 'matbench'", editable = "../atomforge-orb" },
     { name = "atomforge-sevennet", marker = "extra == 'all'", editable = "../atomforge-sevennet" },
@@ -216,6 +220,24 @@ provides-extras = ["matbench", "all"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.0.3" }]
+
+[[package]]
+name = "atomforge-nequip"
+version = "0.1.0"
+source = { editable = "../atomforge-nequip" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "filelock", specifier = ">=3.16" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
 
 [[package]]
 name = "atomforge-orb"
