@@ -17,7 +17,7 @@ depends on the plugin packages that do.
 | Extra | What it installs |
 | --- | --- |
 | `matbench` | Matbench Discovery-relevant AtomForge model plugins |
-| `all` | Alias for `matbench` until additional plugin bundles are added |
+| `all` | `matbench` plus plugins for models outside Matbench Discovery (`atomforge-aimnet2`, molecular AIMNet2 models) |
 
 `matbench` is a Python package extra. That is why the install command uses the
 standard `package[extra]` syntax. `uv` dependency groups are useful for local
@@ -37,8 +37,8 @@ a named AtomForge spec.
 | `alchembert` | No | |
 | `alignn` | No | |
 | `alignn-ff` | No | |
-| `allegro-MP-L-0.1` | No | |
-| `allegro-OAM-L-0.1` | No | |
+| `allegro-MP-L-0.1` | Yes | `atomforge-nequip` |
+| `allegro-OAM-L-0.1` | Yes | `atomforge-nequip` |
 | `alphanet-mptrj` | No | |
 | `alphanet-v1-oam` | No | |
 | `bowsr` | No | |
@@ -78,17 +78,17 @@ a named AtomForge spec.
 | `matris-10m-mp` | No | |
 | `matris-10m-oam` | No | |
 | `matris-v050-mptrj` | No | |
-| `mattersim-v1-5M` | No | |
+| `mattersim-v1-5M` | Yes | `atomforge-mattersim` |
 | `megnet` | No | |
-| `nequip-MP-L-0.1` | No | |
-| `nequip-OAM-L-0.1` | No | |
-| `nequip-OAM-XL-0.1` | No | |
+| `nequip-MP-L-0.1` | Yes | `atomforge-nequip` |
+| `nequip-OAM-L-0.1` | Yes | `atomforge-nequip` |
+| `nequip-OAM-XL-0.1` | Yes | `atomforge-nequip` |
 | `nequix-mp-1` | No | |
 | `nequix-mp-1-pft` | No | |
 | `orb-v2` | Yes | `atomforge-orb` |
 | `orb-v2-mptrj` | Yes | `atomforge-orb` |
 | `orb-v3` | Yes | `atomforge-orb` |
-| `pet-oam-xl-1.0.0` | No | |
+| `pet-oam-xl-1.0.0` | Yes | `atomforge-upet` |
 | `sevennet-0` | Yes | `atomforge-sevennet` |
 | `sevennet-l3i5` | Yes | `atomforge-sevennet` |
 | `sevennet-mf-ompa` | Yes | `atomforge-sevennet` |
@@ -114,6 +114,11 @@ publishes them in fp64 only and marks them for retirement. tensorpotential
 "partial" for every DPA submission: each of them uses its own checkpoint,
 published on figshare or Bohrium rather than in the registry, and the DPA-4.1
 submissions need a development version of DeePMD-kit.
+
+`atomforge-upet` covers every PET model of the upet package (kind `upet`),
+including `pet-oam-xl-1.0.0`; `atomforge-mattersim` covers MatterSim v1 1M
+and 5M (kind `mattersim-v1`). `atomforge-aimnet2` is in `all` only: AIMNet2
+models are molecular and not on Matbench Discovery.
 
 The Matbench Discovery leaderboard changes over time. If a new model appears,
 add a row here and include the matching AtomForge plugin package once support is

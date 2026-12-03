@@ -17,20 +17,27 @@ matbench = [
     "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
+    "atomforge-mattersim",
+    "atomforge-nequip",
     "atomforge-orb",
     "atomforge-sevennet",
     "atomforge-tace",
+    "atomforge-upet",
 ]
 all = [
+    "atomforge-aimnet2",
     "atomforge-chgnet",
     "atomforge-dpa",
     "atomforge-fairchem",
     "atomforge-grace",
     "atomforge-m3gnet",
     "atomforge-mace",
+    "atomforge-mattersim",
+    "atomforge-nequip",
     "atomforge-orb",
     "atomforge-sevennet",
     "atomforge-tace",
+    "atomforge-upet",
 ]
 
 [build-system]
@@ -47,6 +54,10 @@ atomforge-orb = { path="../atomforge-orb", editable=true }
 atomforge-sevennet = { path="../atomforge-sevennet", editable=true }
 atomforge-grace = { path="../atomforge-grace", editable=true }
 atomforge-tace = { path="../atomforge-tace", editable=true }
+atomforge-nequip = { path="../atomforge-nequip", editable=true }
+atomforge-mattersim = { path="../atomforge-mattersim", editable=true }
+atomforge-upet = { path="../atomforge-upet", editable=true }
+atomforge-aimnet2 = { path="../atomforge-aimnet2", editable=true }
 
 [dependency-groups]
 dev = [
