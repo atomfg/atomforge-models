@@ -12,6 +12,23 @@ wheels = [
 ]
 
 [[package]]
+name = "atomforge-aimnet2"
+version = "0.1.0"
+source = { editable = "../atomforge-aimnet2" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
 name = "atomforge-builtins"
 version = "0.1.0a1"
 source = { editable = "../../atomforge/packages/atomforge-builtins" }
@@ -158,22 +175,43 @@ dev = [
 ]
 
 [[package]]
+name = "atomforge-mattersim"
+version = "0.1.0"
+source = { editable = "../atomforge-mattersim" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "filelock", specifier = ">=3.16" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
 name = "atomforge-models"
 version = "0.1.0"
 source = { editable = "." }
 
 [package.optional-dependencies]
 all = [
+    { name = "atomforge-aimnet2" },
     { name = "atomforge-chgnet" },
     { name = "atomforge-dpa" },
     { name = "atomforge-fairchem" },
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
+    { name = "atomforge-mattersim" },
     { name = "atomforge-nequip" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
     { name = "atomforge-tace" },
+    { name = "atomforge-upet" },
 ]
 matbench = [
     { name = "atomforge-chgnet" },
@@ -182,10 +220,12 @@ matbench = [
     { name = "atomforge-grace" },
     { name = "atomforge-m3gnet" },
     { name = "atomforge-mace" },
+    { name = "atomforge-mattersim" },
     { name = "atomforge-nequip" },
     { name = "atomforge-orb" },
     { name = "atomforge-sevennet" },
     { name = "atomforge-tace" },
+    { name = "atomforge-upet" },
 ]
 
 [package.dev-dependencies]
@@ -195,6 +235,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "atomforge-aimnet2", marker = "extra == 'all'", editable = "../atomforge-aimnet2" },
     { name = "atomforge-chgnet", marker = "extra == 'all'", editable = "../atomforge-chgnet" },
     { name = "atomforge-chgnet", marker = "extra == 'matbench'", editable = "../atomforge-chgnet" },
     { name = "atomforge-dpa", marker = "extra == 'all'", editable = "../atomforge-dpa" },
@@ -207,6 +248,8 @@ requires-dist = [
     { name = "atomforge-m3gnet", marker = "extra == 'matbench'", editable = "../atomforge-m3gnet" },
     { name = "atomforge-mace", marker = "extra == 'all'", editable = "../atomforge-mace" },
     { name = "atomforge-mace", marker = "extra == 'matbench'", editable = "../atomforge-mace" },
+    { name = "atomforge-mattersim", marker = "extra == 'all'", editable = "../atomforge-mattersim" },
+    { name = "atomforge-mattersim", marker = "extra == 'matbench'", editable = "../atomforge-mattersim" },
     { name = "atomforge-nequip", marker = "extra == 'all'", editable = "../atomforge-nequip" },
     { name = "atomforge-nequip", marker = "extra == 'matbench'", editable = "../atomforge-nequip" },
     { name = "atomforge-orb", marker = "extra == 'all'", editable = "../atomforge-orb" },
@@ -215,6 +258,8 @@ requires-dist = [
     { name = "atomforge-sevennet", marker = "extra == 'matbench'", editable = "../atomforge-sevennet" },
     { name = "atomforge-tace", marker = "extra == 'all'", editable = "../atomforge-tace" },
     { name = "atomforge-tace", marker = "extra == 'matbench'", editable = "../atomforge-tace" },
+    { name = "atomforge-upet", marker = "extra == 'all'", editable = "../atomforge-upet" },
+    { name = "atomforge-upet", marker = "extra == 'matbench'", editable = "../atomforge-upet" },
 ]
 provides-extras = ["matbench", "all"]
 
@@ -287,6 +332,24 @@ requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages
 [package.metadata.requires-dev]
 dev = [
     { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "pytest", specifier = ">=9.0.3" },
+]
+
+[[package]]
+name = "atomforge-upet"
+version = "0.1.0"
+source = { editable = "../atomforge-upet" }
+dependencies = [
+    { name = "atomforge-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "atomforge-core", editable = "../../atomforge/packages/atomforge-core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "atomforge-testing", extras = ["runtime", "regression"], editable = "../../atomforge/packages/atomforge-testing" },
+    { name = "filelock", specifier = ">=3.16" },
     { name = "pytest", specifier = ">=9.0.3" },
 ]
 
