@@ -1,44 +1,47 @@
 [project]
 name = "atomforge-models"
 version = "0.1.0"
-description = "Convenience install package for AtomForge model plugins"
+description = "Install groups of atomforge model plugins with one package."
 readme = "README.md"
-authors = [
-    { name = "Mads-Peter", email = "machri@phys.au.dk" }
-]
-requires-python = ">=3.12"
+authors = [{ name = "the atomforge developers" }]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+# The plugins install on every Python atomforge supports (atomfg: >=3.11).
+requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
 matbench = [
-    "atomforge-chgnet",
-    "atomforge-dpa",
-    "atomforge-fairchem",
-    "atomforge-grace",
-    "atomforge-m3gnet",
-    "atomforge-mace",
-    "atomforge-mattersim",
-    "atomforge-nequip",
-    "atomforge-orb",
-    "atomforge-sevennet",
-    "atomforge-tace",
-    "atomforge-upet",
+    "atomforge-chgnet>=0.1,<0.2",
+    "atomforge-dpa>=0.1,<0.2",
+    "atomforge-grace>=0.1,<0.2",
+    "atomforge-m3gnet>=0.1,<0.2",
+    "atomforge-mace>=0.1,<0.2",
+    "atomforge-mattersim>=0.1,<0.2",
+    "atomforge-nequip>=0.1,<0.2",
+    "atomforge-orb>=0.1,<0.2",
+    "atomforge-sevennet>=0.1,<0.2",
+    "atomforge-tace>=0.1,<0.2",
+    "atomforge-upet>=0.1,<0.2",
 ]
 all = [
-    "atomforge-aimnet2",
-    "atomforge-chgnet",
-    "atomforge-dpa",
-    "atomforge-fairchem",
-    "atomforge-grace",
-    "atomforge-m3gnet",
-    "atomforge-mace",
-    "atomforge-mattersim",
-    "atomforge-nequip",
-    "atomforge-orb",
-    "atomforge-sevennet",
-    "atomforge-tace",
-    "atomforge-upet",
+    "atomforge-aimnet2>=0.1,<0.2",
+    "atomforge-chgnet>=0.1,<0.2",
+    "atomforge-dpa>=0.1,<0.2",
+    "atomforge-grace>=0.1,<0.2",
+    "atomforge-m3gnet>=0.1,<0.2",
+    "atomforge-mace>=0.1,<0.2",
+    "atomforge-mattersim>=0.1,<0.2",
+    "atomforge-nequip>=0.1,<0.2",
+    "atomforge-orb>=0.1,<0.2",
+    "atomforge-sevennet>=0.1,<0.2",
+    "atomforge-tace>=0.1,<0.2",
+    "atomforge-upet>=0.1,<0.2",
 ]
+
+[project.urls]
+Documentation = "https://atomfg.github.io/atomforge/"
+Source = "https://github.com/atomfg/atomforge-models"
 
 [build-system]
 requires = ["uv_build>=0.11.7,<0.12.0"]
@@ -47,7 +50,6 @@ build-backend = "uv_build"
 [tool.uv.sources]
 atomforge-chgnet = { path="../atomforge-chgnet", editable=true }
 atomforge-dpa = { path="../atomforge-dpa", editable=true }
-atomforge-fairchem = { path="../atomforge-fairchem", editable=true }
 atomforge-m3gnet = { path="../atomforge-m3gnet", editable=true }
 atomforge-mace = { path="../atomforge-mace", editable=true }
 atomforge-orb = { path="../atomforge-orb", editable=true }
@@ -61,5 +63,6 @@ atomforge-aimnet2 = { path="../atomforge-aimnet2", editable=true }
 
 [dependency-groups]
 dev = [
+    "packaging>=24",
     "pytest>=9.0.3",
 ]

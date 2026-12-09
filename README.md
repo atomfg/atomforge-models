@@ -1,9 +1,10 @@
 # atomforge-models
 
-Install groups of AtomForge model plugins with one package.
+Install groups of [atomforge](https://github.com/atomfg/atomforge) model
+plugins with one package.
 
 ```bash
-pip install "atomforge-models[matbench]"
+uv add "atomforge-models[matbench]"     # or: pip install "atomforge-models[matbench]"
 ```
 
 The `matbench` extra installs AtomForge plugins for model families that appear
@@ -18,6 +19,13 @@ depends on the plugin packages that do.
 | --- | --- |
 | `matbench` | Matbench Discovery-relevant AtomForge model plugins |
 | `all` | `matbench` plus plugins for models outside Matbench Discovery (`atomforge-aimnet2`, molecular AIMNet2 models) |
+
+Each plugin is bounded to its current minor version (`>=0.1,<0.2`); a new
+minor version of a plugin reaches the extras in a release of this package.
+
+`atomforge-fairchem` is not on PyPI yet, so neither extra installs it:
+its runtime tests need FairChem's gated checkpoints. Install it from its
+repository until it is released.
 
 `matbench` is a Python package extra. That is why the install command uses the
 standard `package[extra]` syntax. `uv` dependency groups are useful for local
@@ -57,10 +65,10 @@ a named AtomForge spec.
 | `dpa3-v1-openlam` | Partial | `atomforge-dpa` |
 | `dpa3-v2-mptrj` | Partial | `atomforge-dpa` |
 | `dpa3-v2-openlam` | Partial | `atomforge-dpa` |
-| `eSEN-30m-mp` | Yes | `atomforge-fairchem` |
-| `eSEN-30m-oam` | Yes | `atomforge-fairchem` |
-| `eqV2-m-omat-salex-mp` | Yes | `atomforge-fairchem` |
-| `eqV2-s-dens-mp` | Yes | `atomforge-fairchem` |
+| `eSEN-30m-mp` | Yes (not on PyPI yet) | `atomforge-fairchem` |
+| `eSEN-30m-oam` | Yes (not on PyPI yet) | `atomforge-fairchem` |
+| `eqV2-m-omat-salex-mp` | Yes (not on PyPI yet) | `atomforge-fairchem` |
+| `eqV2-s-dens-mp` | Yes (not on PyPI yet) | `atomforge-fairchem` |
 | `eqnorm-mptrj` | No | |
 | `equflash-29M-oam` | No | |
 | `equiformer_v3_mp` | No | |
@@ -92,7 +100,7 @@ a named AtomForge spec.
 | `sevennet-0` | Yes | `atomforge-sevennet` |
 | `sevennet-l3i5` | Yes | `atomforge-sevennet` |
 | `sevennet-mf-ompa` | Yes | `atomforge-sevennet` |
-| `sevennet-omni-i12` | Partial | `atomforge-sevennet` |
+| `sevennet-omni-i12` | Yes | `atomforge-sevennet` |
 | `tace-oam-l` | Yes | `atomforge-tace` |
 | `tace-v1-oam-m` | No | |
 | `voronoi-rf` | No | |
@@ -123,3 +131,10 @@ models are molecular and not on Matbench Discovery.
 The Matbench Discovery leaderboard changes over time. If a new model appears,
 add a row here and include the matching AtomForge plugin package once support is
 available.
+
+## Licences
+
+This package is licensed under the Apache License 2.0 (see `LICENSE`). It
+holds no code of its own: each plugin, and each model it runs, comes under its
+own terms, which the plugin's README states. Some models are for
+non-commercial use only (GRACE: the Academic Software License).
